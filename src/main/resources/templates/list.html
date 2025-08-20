@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Employee List</title>
+	<link rel="stylesheet" th:href="@{/bootstrap-5.3.7/css/bootstrap.min.css}" />
+	<link rel="stylesheet" href="/css/list.css" />
+	<script type="text/javascript" src="/js/list.js"></script>
+</head>
+
+<body>
+	<div class="container my-4">
+		<div id="info"></div>
+	</div>
+	<div class="container mt-5">
+		<h2>Employee List</h2>
+		<table class="table table-bordered">
+			<thead>
+				<tr>
+					<th>Name</th>
+					<th>Date of Birth</th>
+					<th>Join Date</th>
+					<th>Age</th>
+					<th>Serve Years</th>
+					<th>Position</th>
+					<th>Status</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="row, iter : ${employeeData}">
+					<td th:text="${row.emp.name}"></td>
+					<td th:text="${row.emp.dob}"></td>
+					<td th:text="${row.emp.joinDate}"></td>
+					<td th:text="${row.emp.age}"></td>
+					<td th:text="${row.emp.serveYear}"></td>
+					<td th:text="${row.emp.position}"></td>
+					<td th:text="${row.status}"></td>
+					<td>
+						<input type="checkbox" class="form-check-input" name="active" th:checked="${row.active}"
+							th:attr="onchange='toggleActive(this, \'' + ${row.emp.employeeId} + '\')'">
+
+							<!-- Update button -->
+							<button type="button"
+							        th:id="'updateBtn-' + ${row.emp.employeeId}"
+							        th:classappend="${row.emp.active} ? 'btn btn-primary' : 'btn btn-primary disabled'"
+							        th:onclick="'location.href=\'/employee/update/' + ${row.emp.employeeId} + '\';'">
+							    Update
+							</button>
+
+							<!-- Delete button -->
+							<button type="button"
+							        class="btn btn-danger"
+							        th:onclick="'deleteById(\'' + ${row.emp.employeeId} + '\')'">
+							    Delete
+							</button>
+
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	
+	
+
+</body>
+
+</html>

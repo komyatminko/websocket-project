@@ -1,0 +1,11 @@
+package com.startinpoint.proj.websocket.model;
+
+public enum Position {
+	SYSTEM_ADMINISTRATOR, 
+	DIRECTOR,
+	ASSISTANT_MANAGER,
+	SALE_MANAGER,
+	BUSSINESS_DEVELOPMENT_MANAGER,
+	PROJECT_MANAGER,
+	TEAM_LEADER
+}
